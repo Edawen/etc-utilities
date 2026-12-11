@@ -1,0 +1,10 @@
+[project]
+name = "etc-sha512-verify"
+version = "0.2.0"
+description = "Windows SHA-512 checksum verification utility"
+requires-python = ">=3.10"
+license = {text = "GPL-3.0-only"}
+dependencies = []
+
+[tool.setuptools.packages.find]
+include = ["etc_sha512_verify*"]

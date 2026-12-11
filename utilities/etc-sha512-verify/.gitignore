@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.venv/
+/dist/
+/etc-identity.json
+/SHA512SUMS.txt
+/SHA256SUMS.txt
