@@ -13,8 +13,40 @@ from contextlib import nullcontext
 from etc_sha512_verify.checksum import hash_file, check_files, CheckResult
 from etc_sha512_verify.manifest import parse_sums, append_sums
 
+ALGORITHMS = ("sha1", "sha256", "sha512")
+
 class CoreTests(unittest.TestCase):
     """Exercise manifest and hashing behavior without native Windows calls."""
+
+    def test_hash_algorithms_in_one_pass(self):
+        """Compare all algorithms against the known bytes and count opens."""
+        from etc_sha512_verify.checksum import hash_file_digests
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "data.txt"
+            path.write_bytes(b"abc")
+            with patch.object(Path, "open", autospec=True, side_effect=Path.open) as opened:
+                actual = hash_file_digests(path, ALGORITHMS)
+            opened.assert_called_once_with(path, "rb")
+            self.assertEqual(actual, {name: hashlib.new(name, b"abc").hexdigest()
+                                      for name in ALGORITHMS})
+
+    def test_manifest_algorithms(self):
+        """Preserve the original bytes and enforce each algorithm's digest length."""
+        with tempfile.TemporaryDirectory() as directory:
+            for name, length in zip(ALGORITHMS, (40, 64, 128)):
+                with self.subTest(algorithm=name):
+                    path = Path(directory) / f"{name.upper()}SUMS.txt"
+                    old = f"{'A' * length} *old.txt\r\n".encode()
+                    path.write_bytes(old)
+                    new = CheckResult(path.parent / "new.txt", "PASS", "b" * length)
+                    append_sums(path, old, [new])
+                    self.assertEqual(path.read_bytes(), old + f"{new.digest} *new.txt\r\n".encode())
+                    self.assertEqual(parse_sums(path.read_bytes(), name),
+                                     {"old.txt": "a" * length, "new.txt": new.digest})
+                    with self.assertRaises(ValueError):
+                        parse_sums(f"{'a' * (length - 1)} *old.txt".encode(), name)
+
     def test_hash(self):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / 'a'; p.write_bytes(b'abc')

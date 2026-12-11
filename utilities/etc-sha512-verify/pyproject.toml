@@ -1,7 +1,7 @@
 [project]
 name = "etc-sha512-verify"
-version = "0.2.0"
-description = "Windows SHA-512 checksum verification utility"
+version = "1.0.0"
+description = "Windows graphical and command-line checksum utility"
 requires-python = ">=3.10"
 license = {text = "GPL-3.0-only"}
 dependencies = []

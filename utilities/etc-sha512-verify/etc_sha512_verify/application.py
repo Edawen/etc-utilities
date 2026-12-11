@@ -96,10 +96,15 @@ class ChecksumWindow:
         ttk.Label(dialog, text=f"ETC SHA-512 Verify {__version__}\n{ETC_COPYRIGHT_NOTICE}\nGNU GPL version 3 only. No warranty. Redistribution is permitted under the GPL.", wraplength=620, padding=12).pack(fill="x")
         details = scrolledtext.ScrolledText(dialog, wrap="word", padx=10, pady=10)
         details.pack(fill="both", expand=True)
+        app_root = Path(__file__).resolve().parent.parent
         try:
-            license_text = (Path(__file__).resolve().parent.parent / "LICENSE").read_text(encoding="utf-8")
+            license_text = (app_root / "LICENSE").read_text(encoding="utf-8")
         except OSError:
             license_text = "LICENSE is missing. See https://www.gnu.org/licenses/gpl-3.0.html"
+        if getattr(sys, "frozen", False):
+            notices = app_root / "runtime-notices" / "LICENSE.txt"
+            if notices.is_file():
+                license_text += "\n\nBundled runtime notices\n\n" + notices.read_text(encoding="utf-8")
         details.insert("1.0", license_text)
         details.configure(state="disabled")
         ttk.Button(dialog, text="Close", command=dialog.destroy).pack(pady=8)

@@ -1,16 +1,12 @@
-# ETC SHA-512 Verify 0.2.0
+# ETC SHA-512 Verify 1.0.0
 
 ETC SHA-512 Verify is a small Windows utility for creating SHA-512 checksums for files and checking them again later. It displays each checksum and uses a separate `SHA512SUMS.txt` file in each selected file’s folder.
 
-## Run
+## Install and launch on Windows x64
 
-Extract the ZIP and keep the launcher, `etc_sha512_verify` folder, and `LICENSE` together. The utility requires Windows and Python 3.10 or later with Tkinter (Tcl/Tk). Run `python -m tkinter` to check that Tkinter opens a test window. The utility uses Python’s standard library.
+Run `ETC-SHA512-Verify-v1.0.0-windows-x64-setup.exe` and follow the setup wizard. Setup installs for the current Windows user. Open **ETC SHA-512 Verify** from the Start menu, or double-click `etc-sha512-verify.exe` in the installation folder. The executable includes Python and Tcl/Tk.
 
-Double-click [`etc-sha512-verify.pyw`](etc-sha512-verify.pyw) if Python is associated with `.pyw` files, or run this command from the utility folder:
-
-```powershell
-python .\etc-sha512-verify.pyw
-```
+To uninstall, open **Settings > Apps > Installed apps**, find **ETC SHA-512 Verify**, and choose **Uninstall**. Checksum manifests saved beside your data files remain available.
 
 ## Create or verify checksums
 
@@ -24,9 +20,22 @@ Select the same files again to verify them. The utility checks only the selected
 
 See the [user guide](docs/USER_GUIDE.md). The **About** dialog includes the license text.
 
+## Command line
+
+In PowerShell, use the installed executable and pass one or more files. It prints SHA-256 and SHA-512 by default.
+
+```powershell
+$verify = "$env:LOCALAPPDATA\Programs\ETC SHA-512 Verify\etc-sha512-verify.exe"
+& $verify ".\sample.iso"
+& $verify --generate --quiet ".\sample.iso"
+& $verify --check ".\sample.iso"
+```
+
+Checking is read-only and looks for manifests beside each selected file. See the [command-line user guide](docs/USER_GUIDE.md#command-line) for algorithm selection, short options, and exit codes.
+
 ## Development
 
-From the source package, run `python -m unittest discover -s tests -v`. The source package includes the developer guide and Windows test plan in `docs/`.
+From the source tree, run `python .\etc-sha512-verify.pyw` with Python 3.10 or later and Tcl/Tk, or double-click the script if Windows associates `.pyw` files with Python. Run `python -m unittest discover -s tests -v` for the automated suite. See the [build instructions](docs/RELEASE_PROCEDURE.md) and [release notes](docs/RELEASE_NOTES.md).
 
 ## License
 

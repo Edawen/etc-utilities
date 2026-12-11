@@ -10,7 +10,6 @@ import ctypes
 from ctypes import wintypes
 import hashlib
 import os
-from .manifest import SUMS_NAME
 
 @contextmanager
 def folder_lock(path):
@@ -29,7 +28,7 @@ def folder_lock(path):
     try:
         result = kernel.WaitForSingleObject(handle, 15_000)
         if result == 258:
-            raise TimeoutError(f"Another application instance is using {SUMS_NAME}; try again")
+            raise TimeoutError(f"Another application instance is using {path.name}; try again")
         if result not in (0, 128):  # Signaled or abandoned by a closed process.
             raise ctypes.WinError(ctypes.get_last_error())
         try:

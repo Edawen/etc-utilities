@@ -5,7 +5,16 @@
 
 """Launch ETC SHA-512 Verify on Windows."""
 
-from etc_sha512_verify.application import main
+import sys
 
 if __name__ == "__main__":
+    if sys.argv[1:]:
+        from etc_sha512_verify.cli import main
+
+        if sys.stdout is not None and not sys.stdout.isatty():
+            sys.stdout.reconfigure(encoding="utf-8")
+        raise SystemExit(main(sys.argv[1:]))
+
+    from etc_sha512_verify.application import main
+
     main()
