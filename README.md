@@ -15,6 +15,7 @@ The intended directory structure is:
 ```text
 etc-utilities/
   README.md
+  LICENSE
   utilities/
     <utility-name>/
       README.md
@@ -51,7 +52,7 @@ GitHub releases share a repository-wide listing; release names and tags must ide
 
 Never commit API keys, passwords, access tokens, private keys, credentials, or secret configuration files. Use local excluded configuration or an appropriate secret store. Internal ETC tooling and confidential configuration do not belong in this repository.
 
-No repository-wide license has been selected yet. Any applicable utility-specific and third-party licensing terms must be documented and respected.
+Original software in this repository is licensed under the GNU General Public License, version 3 only (`GPL-3.0-only`). See [LICENSE](LICENSE) for the complete license text. Third-party components remain subject to their respective license terms.
 
 ---
 
