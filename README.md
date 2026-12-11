@@ -6,7 +6,7 @@ A public collection of independently maintained utility programs, applications a
 
 ## Utility catalog
 
-No utilities have been added yet. Each utility will be listed here with its description, current version, documentation and distribution information.
+- [ETC SHA-512 Verify](utilities/etc-sha512-verify/README.md) (0.1.4) — Windows utility for creating and verifying SHA-512 file checksums.
 
 ## Repository organization
 
